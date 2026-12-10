@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "./components/Header";
 
 const Test = () => {
@@ -25,6 +25,17 @@ const Test = () => {
   const nomesDePessoas: string[] = ["Emerson", "João", "Maria"];
 
   const [nomeAMudar, setNome] = useState("Emerson");
+
+  /* Executa uma vez com [] */
+  /* Quando o componente montou */
+  useEffect(() => {
+    console.log("Executou");
+  }, []);
+
+  /* Executa quando o nomeAMudar muda */
+  useEffect(() => {
+    console.log("nome mudou");
+  }, [nomeAMudar]);
 
   return (
     <>
